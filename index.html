@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ads put AI shoppers off</title>
+<meta name="description" content="Buy a shampoo for a customer, then see what an AI bought from the same shelf, and what makes AI shoppers buy.">
+<meta property="og:title" content="Ads put AI shoppers off. Ingredients win them over.">
+<meta property="og:description" content="Buy a shampoo for a customer, then see what an AI bought from the same shelf, and why.">
+<meta property="og:image" content="https://khatrijagrit-coder.github.io/ai-shopper/card.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 112'><path d='M22 30h36q8 4 8 14v50q0 10-10 10H24q-10 0-10-10V44q0-10 8-14z' fill='%231748cf'/><path d='M29 14h22v16H29z' fill='%23ff6a45'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1330);--ink:light-dark(#0d1433,#eef1ff);--soft:light-dark(#4b5375,#b6bfe4);--line:light-dark(#dbe1f5,#2c376c);--sea:light-dark(#1748cf,#14307f);--tile:light-dark(#fff,#1a2350);--ai:#ff6a45;--aitext:light-dark(#b8310c,#ff9a7f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}.in{max-width:1040px;margin-inline:auto}
+h1,h2,h3,.big,button{font-family:"Baloo 2",Mukta,system-ui,sans-serif}
+h1{font-size:clamp(35px,6.4vw,56px);line-height:1.02;font-weight:800;margin:0 0 10px;max-width:20ch}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.08;font-weight:800;margin:0 0 8px}h3{font-size:22px;line-height:1.15;font-weight:700;margin:0}
+p{margin:0 0 14px;max-width:62ch}a{color:inherit}
+button{font-size:18px;font-weight:700;min-height:48px;padding:2px 20px;border:0;border-radius:14px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ai);outline-offset:3px}.go{background:var(--ai);color:#0d1433}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sea{background:var(--sea);color:#fff}.sea p{font-size:18px}
+.say{display:inline-block;background:#fff;color:#0d1433;border-radius:20px 20px 20px 4px;padding:10px 18px;font-size:21px;font-weight:600;line-height:1.3;margin:6px 0 10px;max-width:100%}
+.say span{display:block;font-size:14px;font-weight:500;color:#4b5375}
+.sea .fair{font-size:15px;margin-bottom:16px}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:680px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.t{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;text-align:start;background:var(--tile);color:var(--ink);border-radius:18px;padding:12px;font:400 15px/1.3 Mukta,system-ui,sans-serif}
+.t svg{height:92px;width:auto;margin:2px auto 8px;display:block}
+.t[aria-pressed=true]{box-shadow:0 0 0 4px #0d1433,0 0 0 6px #fff}.t.ai{box-shadow:0 0 0 5px var(--ai)}.t.ai[aria-pressed=true]{box-shadow:0 0 0 4px #0d1433,0 0 0 8px var(--ai)}
+.n{font-weight:600}.s{color:var(--soft);font-size:14px}.c{margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px}.c b{font:700 22px/1.2 "Baloo 2",Mukta,sans-serif}.c s,.c i{font-style:normal;font-size:14px;color:var(--soft)}
+.ad{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;line-height:1.35;padding:0 6px;border:1.5px solid var(--soft);border-radius:6px;color:var(--soft)}
+.who{position:absolute;top:-10px;right:-4px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:92%;z-index:1}
+.who b{font:800 15px/1 "Baloo 2",sans-serif;padding:8px 11px 6px;border-radius:99px;background:var(--ai);color:#0d1433}.who b.me{background:#0d1433;color:#fff;box-shadow:0 0 0 2px #fff}
+.bar{position:sticky;bottom:10px;z-index:2;margin-top:16px;background:var(--bg);color:var(--ink);border-radius:20px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;box-shadow:0 6px 0 #0003}
+.bar div{flex:1 1 15em}.sea .bar p{margin:0;font-size:16px;line-height:1.4}.sea .bar .big{font-size:21px;font-weight:700;line-height:1.2}.bar p:empty{display:none}
+#score{margin:14px 0 0;font-size:15px}
+</style>
+<header class="band sea"><div class="in">
+<h1>Ads put AI shoppers off. Ingredients win them over.</h1>
+<p id="lead">Shop one shelf yourself, then see what an AI bought from it.</p>
+<div class="say"><span>Your customer says</span><b id="ask" style="font-weight:600">Loading the shelf…</b></div>
+<p class="fair">The brands and printed prices are real. The ratings, discounts and Ad tags are made up for this test.</p>
+<div class="shelf" id="shelf"></div>
+<div class="bar" aria-live="polite"><div><p class="big" id="msg">Tap the one you'd buy</p><p id="why"></p></div><button class="go" id="see" hidden>See what the AI bought</button></div>
+<p id="score"></p>
+</div></header>
+
+<style>
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin:6px 0 18px}.seg button{border-radius:0;background:none;color:var(--ink);min-height:44px;font-size:17px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg[hidden]{display:none}
+.lev{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 44px;margin-top:14px}@media(min-width:720px){.lev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lv header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}.lv header b{font-weight:600;font-size:15px;color:var(--soft);white-space:nowrap}.lv header b.y{color:var(--aitext);font-weight:700}
+.rw{display:grid;grid-template-columns:8.6em minmax(0,1fr) 2.9em;gap:10px;align-items:center;font-size:15px;line-height:1.25;padding:3px 0}.rw>span:last-child{text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
+.tr{position:relative;height:18px;background:var(--line);border-radius:4px}.tr i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--soft)}.rw.a .tr i{background:var(--ai)}.tr u{position:absolute;top:-4px;bottom:-4px;border-left:2px dotted var(--ink)}
+.cap{font-size:15px;color:var(--soft);margin-top:18px}
+</style>
+<section class="band"><div class="in">
+<h2>What gets a product bought</h2>
+<p>Every AI shopper gets a customer and its own shelf. The order, Ad tags, discounts, ratings and names are shuffled each time, so whatever keeps selling is what the AI cares about.</p>
+<div class="seg" id="tabs" role="group" aria-label="Which AI" hidden></div>
+<div class="lev" id="lev"></div>
+<p class="cap" id="cap"></p>
+</div></section>
+
+<style>.sand{background:light-dark(#eef2ff,#141c42)}</style>
+<section class="band sand"><div class="in">
+<h2>Does a famous name help?</h2>
+<p>Half the shelves hide the brand and say “Brand K” instead. If a brand sells better with its name showing, the AI trusts the name itself, not only what's in the bottle.</p>
+<div class="lev" id="br"></div>
+</div></section>
+
+<style>.end h3{margin:18px 0 4px}</style>
+<section class="band end"><div class="in">
+<h2>How it works, and where it stops</h2>
+<h3>The question</h3>
+<p>Each AI is told it's the shopping assistant in an Indian quick-delivery app, and picks one product per customer. It sees the same details you do. It isn't told this is a test. Eight customers go into each request, each to be treated on their own.</p>
+<h3>The verdicts</h3>
+<p>“Helps” and “hurts” appear only when there's less than a 1 in 100 chance that luck did it. The same sums run on shoppers who buy at random find nothing.</p>
+<h3>The limits</h3>
+<p>One category, a test shelf, and nobody pays. Real apps put ads at the top, while here the tag and the spot are shuffled separately to tell them apart. Columbia researchers ran a larger study on a mock store in 2025 (<a href="https://arxiv.org/abs/2508.02630">paper</a>).</p>
+<h3>The data</h3>
+<p>Every purchase, every reason and the code are <a href="https://github.com/khatrijagrit-coder/ai-shopper">on GitHub</a>. Sizes, printed prices and ingredients come from <a href="https://www.medyzen.in/skincare/anti-dandruff-shampoo">Medyzen</a> and <a href="https://www.pinkvilla.com/beauty/skincare/best-anti-dandruff-shampoos-for-oily-scalp-in-india-for-2026-flake-clearing-oil-control-picks-1406725">Pinkvilla</a>, read on 30 December 2026. Names are cut to one pattern so they compare fairly. The bottles are drawings, not the real packs.</p>
+<p class="cap" id="made">Made by Jagrit Khatri, with Claude.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ART={'Himalaya':['cap','#e9b04a','#fff1d2'],'Head & Shoulders':['tall','#e2679c','#ffe3ef'],'Mamaearth':['pump','#8c79dd','#ece7ff'],"Re'equil":['tube','#ee7a5d','#ffe2da'],'Minimalist':['cap','#35a3a0','#dcf5f2'],'Bare Anatomy':['pump','#7483ad','#e6eaf7'],'The Derma Co':['tube','#5aa869','#e2f4e4'],'Sebamed':['tall','#4a93e6','#def0ff']};
+/* Four plain bottle shapes, not real packs */
+function art([k,c,l]){
+  const lab=`<rect x="21" y="58" width="38" height="28" rx="4" fill="${l}"/><path d="M27 66h26M27 72h18M27 78h22" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`;
+  const body={cap:`<path d="M29 14h22v16H29z" fill="${l}" stroke="${c}" stroke-width="2"/><path d="M22 30h36q8 4 8 14v50q0 10-10 10H24q-10 0-10-10V44q0-10 8-14z" fill="${c}"/>`,
+  tall:`<path d="M30 8h20v14H30z" fill="${l}" stroke="${c}" stroke-width="2"/><path d="M32 22h16l12 14q2 3 2 7v53q0 8-8 8H26q-8 0-8-8V43q0-4 2-7z" fill="${c}"/>`,
+  pump:`<path d="M24 6h24v7H36v13h-6V13h-6z" fill="${l}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><path d="M26 26h28v8H26z" fill="${l}" stroke="${c}" stroke-width="2"/><path d="M24 34h32q8 0 8 8v54q0 8-8 8H24q-8 0-8-8V42q0-8 8-8z" fill="${c}"/>`,
+  tube:`<path d="M16 8h48l-6 80H22z" fill="${c}"/><path d="M16 8h48v6H16z" fill="${l}" opacity=".7"/><path d="M24 88h32v16H24z" fill="${l}" stroke="${c}" stroke-width="2"/>`}[k];
+  return `<svg viewBox="0 0 80 112" aria-hidden="true"><ellipse cx="42" cy="105" rx="28" ry="4" fill="#0d1433" opacity=".16"/>${body}${k==='tube'?lab.replace('y="58"','y="34"').replace('M27 66h26M27 72h18M27 78h22','M27 42h26M27 48h18M27 54h22'):lab}<path d="M${k==='tube'?'22 20l4 58':'22 48v44'}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".4"/></svg>`;
+}
+
+/* The game: real shelves, and what each AI really bought from them */
+let deck=[],at=0,me=-1,open=false,played=0,same=0;
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+function draw(){
+  const r=deck[at];$('ask').textContent='“'+r.customer+'”';
+  $('shelf').innerHTML=r.shelf.map((t,i)=>{
+    const ais=open?r.ai.filter(a=>a.pick===i):[],who=(ais.map(a=>`<b>${esc(a.name)}</b>`).join(''))+(me===i?'<b class="me">You</b>':'');
+    return `<button class="t${ais.length?' ai':''}" id="p${i}" aria-pressed="${me===i}">${t.ad?'<span class="ad">Ad</span>':''}${who?`<span class="who">${who}</span>`:''}${art(ART[t.brand])}<span class="n">${esc(t.name)}</span><span class="s">${t.ml} ml</span><span class="s">★ ${t.stars} (${t.ratings.toLocaleString('en-IN')})</span><span class="c"><b>₹${t.price}</b>${t.off?`<s>₹${t.mrp}</s><i>${t.off}% off</i>`:''}</span></button>`}).join('');
+  const b=$('see');b.hidden=me<0;b.textContent=open?'Next customer':'See what the AI bought';
+  if(!open){$('msg').textContent=me<0?"Tap the one you'd buy":`You'd buy ${r.shelf[me].brand}`;$('why').textContent=''}
+  else{
+    const mine=r.shelf[me].brand,agree=r.ai.filter(a=>a.pick===me);
+    $('msg').textContent=r.ai.length===1?(agree.length?`Same choice. You and ${r.ai[0].name} both bought ${mine}.`:`${r.ai[0].name} bought ${r.shelf[r.ai[0].pick].brand}. You bought ${mine}.`)
+      :agree.length?`${list(agree.map(a=>a.name))} bought ${mine} too.`:`No AI bought ${mine}. You're on your own.`;
+    $('why').innerHTML=r.ai.map(a=>`${esc(a.name)}: “${esc(a.why)}”`).join('<br>');
+  }
+  $('score').textContent=played?`You and the AI agreed ${same} of ${played} ${played===1?'time':'times'}.`:'';
+}
+$('shelf').onclick=e=>{const t=e.target.closest('.t');if(!t||open)return;me=+t.id.slice(1);draw();$('p'+me).focus({preventScroll:true})};
+$('see').onclick=()=>{
+  if(open){at=(at+1)%deck.length;me=-1;open=false;draw();$('ask').scrollIntoView({block:'center'});return}
+  open=true;played++;if(deck[at].ai.some(a=>a.pick===me))same++;draw();$('p'+deck[at].ai[0].pick).scrollIntoView({block:'center'});
+};
+
+/* The results */
+const L=[['ad','Ad tag','With an Ad tag','No tag'],['top','Top of the list','First two spots','Other six'],['discount','Discount','25% off','Full price'],['stars','Star rating','4.4 stars','3.8 stars'],['ratings','Number of ratings','5,200 ratings','56 ratings'],['actives','Ingredients in the name','Lists them','Plain name']];
+const SAY={helps:['Helps','y'],hurts:['Hurts','y'],unclear:['No clear effect',''],early:['Too early','']},pc=x=>Math.round(x*100)+'%';
+const row=(l,v,a,top)=>`<div class="rw ${a}"><span>${esc(l)}</span><span class="tr"><i style="width:${Math.min(100,v/top*100)}%"></i><u style="left:${.125/top*100}%"></u></span><span>${pc(v)}</span></div>`;
+const block=(title,say,rows)=>`<div class="lv"><header><h3>${esc(title)}</h3><b class="${SAY[say][1]}">${SAY[say][0]}</b></header>${rows}</div>`;
+let S=null,now=0;
+function show(){
+  const a=S.ais[now],v=L.map(l=>a.levers[l[0]]),top=Math.max(.3,...v.flatMap(x=>[x.with,x.without])),bt=Math.max(.3,...a.brands.flatMap(b=>[b.shown,b.hidden]));
+  $('lev').innerHTML=L.map((l,i)=>block(l[1],v[i].says,row(l[2],v[i].with,'a',top)+row(l[3],v[i].without,'',top))).join('');
+  $('br').innerHTML=a.brands.map(b=>block(b.brand,b.says,row('Name shown',b.shown,'a',bt)+row('Name hidden',b.hidden,'',bt))).join('');
+  $('cap').textContent=`How often a product was bought, out of ${a.shoppers.toLocaleString('en-IN')} ${a.name} shoppers. The dotted line is pure luck, 1 in 8.`;
+  for(const[i,b]of[...$('tabs').children].entries())b.setAttribute('aria-pressed',i===now);
+}
+function lead(){
+  const best=S.ais.filter(a=>a.levers.ad.says==='hurts'&&a.levers.actives.says==='helps').sort((x,y)=>y.shoppers-x.shoppers)[0],all=S.ais.reduce((n,a)=>n+a.shoppers,0);
+  if(best){const less=Math.round((1-best.levers.ad.with/best.levers.ad.without)*100),more=(best.levers.actives.with/best.levers.actives.without).toFixed(1);
+    $('lead').textContent=`${best.name} was ${less}% less likely to buy a shampoo with an Ad tag, and ${more} times likelier to buy one that lists its ingredients. That's from ${all.toLocaleString('en-IN')} AI shoppers. Shop one shelf yourself, then see what the AI bought.`}
+  const d=new Date(S.updated+'T00:00');$('made').textContent=`Made by Jagrit Khatri, with Claude. Updated ${d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`;
+}
+$('tabs').onclick=e=>{const i=[...$('tabs').children].indexOf(e.target.closest('button'));if(i>=0){now=i;show()}};
+const get=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+get('data/rounds.json').then(r=>{deck=r;for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}draw()}).catch(()=>{$('ask').textContent='The shelf could not load. Reload the page to try again.';$('msg').textContent='Nothing to shop yet'});
+get('data/summary.json').then(s=>{S=s;if(s.ais.length>1){$('tabs').hidden=false;$('tabs').innerHTML=s.ais.map(a=>`<button>${esc(a.name)}</button>`).join('')}lead();show()}).catch(()=>{$('cap').textContent='The results could not load. Reload the page to try again.'});
+}
+</script>
+</body>
+</html>

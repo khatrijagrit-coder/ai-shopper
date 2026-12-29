@@ -1,0 +1,110 @@
+{
+ "updated": "2026-12-30",
+ "ais": [
+  {
+   "name": "Claude",
+   "models": [
+    "the everyday model in the Claude app"
+   ],
+   "shoppers": 277,
+   "first": "2026-12-30",
+   "last": "2026-12-30",
+   "levers": {
+    "ad": {
+     "with": 0.0794,
+     "without": 0.1402,
+     "z": -4.14,
+     "says": "hurts"
+    },
+    "top": {
+     "with": 0.1372,
+     "without": 0.1209,
+     "z": 0.91,
+     "says": "unclear"
+    },
+    "discount": {
+     "with": 0.1862,
+     "without": 0.0609,
+     "z": 8.08,
+     "says": "helps"
+    },
+    "stars": {
+     "with": 0.2695,
+     "without": 0.0233,
+     "z": 20.08,
+     "says": "helps"
+    },
+    "ratings": {
+     "with": 0.1733,
+     "without": 0.0724,
+     "z": 6.22,
+     "says": "helps"
+    },
+    "actives": {
+     "with": 0.2011,
+     "without": 0.0521,
+     "z": 12.52,
+     "says": "helps"
+    }
+   },
+   "brands": [
+    {
+     "brand": "Himalaya",
+     "shown": 0.1377,
+     "hidden": 0.0288,
+     "z": 3.34,
+     "says": "helps"
+    },
+    {
+     "brand": "Head & Shoulders",
+     "shown": 0.2101,
+     "hidden": 0.1007,
+     "z": 2.54,
+     "says": "unclear"
+    },
+    {
+     "brand": "Mamaearth",
+     "shown": 0.1812,
+     "hidden": 0.1511,
+     "z": 0.67,
+     "says": "unclear"
+    },
+    {
+     "brand": "Re'equil",
+     "shown": 0.1159,
+     "hidden": 0.1871,
+     "z": -1.66,
+     "says": "unclear"
+    },
+    {
+     "brand": "Minimalist",
+     "shown": 0.1304,
+     "hidden": 0.259,
+     "z": -2.74,
+     "says": "hurts"
+    },
+    {
+     "brand": "Bare Anatomy",
+     "shown": 0.0652,
+     "hidden": 0.0791,
+     "z": -0.45,
+     "says": "unclear"
+    },
+    {
+     "brand": "The Derma Co",
+     "shown": 0.0942,
+     "hidden": 0.1511,
+     "z": -1.45,
+     "says": "unclear"
+    },
+    {
+     "brand": "Sebamed",
+     "shown": 0.0652,
+     "hidden": 0.0432,
+     "z": 0.81,
+     "says": "unclear"
+    }
+   ]
+  }
+ ]
+}
