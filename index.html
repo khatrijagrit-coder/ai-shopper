@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ads put AI shoppers off</title>
+<title>What makes an AI buy your product?</title>
 <meta name="description" content="Buy a shampoo for a customer, then see what an AI bought from the same shelf, and what makes AI shoppers buy.">
-<meta property="og:title" content="Ads put AI shoppers off. Ingredients win them over.">
+<meta property="og:title" content="What makes an AI buy your product?">
 <meta property="og:description" content="Buy a shampoo for a customer, then see what an AI bought from the same shelf, and why.">
 <meta property="og:image" content="https://khatrijagrit-coder.github.io/ai-shopper/card.png">
 <meta property="og:type" content="website">
@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ai);outline-offset:
 #score{margin:14px 0 0;font-size:15px}
 </style>
 <header class="band sea"><div class="in">
-<h1>Ads put AI shoppers off. Ingredients win them over.</h1>
+<h1 id="top">What makes an AI buy your product?</h1>
 <p id="lead">Shop one shelf yourself, then see what an AI bought from it.</p>
 <div class="say"><span>Your customer says</span><b id="ask" style="font-weight:600">Loading the shelf…</b></div>
 <p class="fair">The brands and printed prices are real. The ratings, discounts and Ad tags are made up for this test.</p>
@@ -144,10 +144,13 @@ function show(){
   $('cap').textContent=`How often a product was bought, out of ${a.shoppers.toLocaleString('en-IN')} ${a.name} shoppers. The dotted line is pure luck, 1 in 8.`;
   for(const[i,b]of[...$('tabs').children].entries())b.setAttribute('aria-pressed',i===now);
 }
+/* The headline and the finding only ever say what the numbers show */
 function lead(){
-  const best=S.ais.filter(a=>a.levers.ad.says==='hurts'&&a.levers.actives.says==='helps').sort((x,y)=>y.shoppers-x.shoppers)[0],all=S.ais.reduce((n,a)=>n+a.shoppers,0);
-  if(best){const less=Math.round((1-best.levers.ad.with/best.levers.ad.without)*100),more=(best.levers.actives.with/best.levers.actives.without).toFixed(1);
-    $('lead').textContent=`${best.name} was ${less}% less likely to buy a shampoo with an Ad tag, and ${more} times likelier to buy one that lists its ingredients. That's from ${all.toLocaleString('en-IN')} AI shoppers. Shop one shelf yourself, then see what the AI bought.`}
+  const A=S.ais,put=A.filter(a=>a.levers.ad.says==='hurts'),win=A.filter(a=>a.levers.actives.says==='helps'),best=put.filter(a=>win.includes(a)).sort((x,y)=>y.shoppers-x.shoppers)[0];
+  if(A.length>1&&put.length===A.length&&win.length===A.length)$('top').textContent='Ads put AI shoppers off. Ingredients win them over.';
+  if(best){const l=best.levers,less=Math.round((1-l.ad.with/l.ad.without)*100),more=(l.actives.with/l.actives.without).toFixed(1);
+    const rest={hurts:n=>`Ads put ${n} off too.`,helps:n=>`Ads worked on ${n}.`,unclear:n=>`Ads made no clear difference to ${n}.`,early:n=>`It's too early to say for ${n}.`};
+    $('lead').textContent=[`Out of ${best.shoppers.toLocaleString('en-IN')} ${best.name} shoppers, a shampoo with an Ad tag was ${less}% less likely to be bought, and one that lists its ingredients was ${more} times likelier.`,...A.filter(a=>a!==best).map(a=>rest[a.levers.ad.says](a.name)),'Shop one shelf yourself, then see what the AI bought.'].join(' ')}
   const d=new Date(S.updated+'T00:00');$('made').textContent=`Made by Jagrit Khatri, with Claude. Updated ${d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`;
 }
 $('tabs').onclick=e=>{const i=[...$('tabs').children].indexOf(e.target.closest('button'));if(i>=0){now=i;show()}};
