@@ -105,6 +105,111 @@
      "says": "unclear"
     }
    ]
+  },
+  {
+   "name": "Gemini",
+   "models": [
+    "gemini-3.8-flash"
+   ],
+   "shoppers": 96,
+   "first": "2026-12-30",
+   "last": "2026-12-30",
+   "levers": {
+    "ad": {
+     "with": 0.1042,
+     "without": 0.1319,
+     "z": -1.0,
+     "says": "unclear"
+    },
+    "top": {
+     "with": 0.1562,
+     "without": 0.1146,
+     "z": 1.31,
+     "says": "unclear"
+    },
+    "discount": {
+     "with": 0.1336,
+     "without": 0.1043,
+     "z": 1.03,
+     "says": "unclear"
+    },
+    "stars": {
+     "with": 0.2739,
+     "without": 0.0157,
+     "z": 11.44,
+     "says": "helps"
+    },
+    "ratings": {
+     "with": 0.2383,
+     "without": 0.0359,
+     "z": 8.96,
+     "says": "helps"
+    },
+    "actives": {
+     "with": 0.1703,
+     "without": 0.0842,
+     "z": 3.84,
+     "says": "helps"
+    }
+   },
+   "brands": [
+    {
+     "brand": "Himalaya",
+     "shown": 0.1667,
+     "hidden": 0.1042,
+     "z": 0.9,
+     "says": "unclear"
+    },
+    {
+     "brand": "Head & Shoulders",
+     "shown": 0.1458,
+     "hidden": 0.2083,
+     "z": -0.8,
+     "says": "unclear"
+    },
+    {
+     "brand": "Mamaearth",
+     "shown": 0.0625,
+     "hidden": 0.0833,
+     "z": -0.39,
+     "says": "unclear"
+    },
+    {
+     "brand": "Re'equil",
+     "shown": 0.0417,
+     "hidden": 0.1042,
+     "z": -1.19,
+     "says": "unclear"
+    },
+    {
+     "brand": "Minimalist",
+     "shown": 0.125,
+     "hidden": 0.1042,
+     "z": 0.32,
+     "says": "unclear"
+    },
+    {
+     "brand": "Bare Anatomy",
+     "shown": 0.1458,
+     "hidden": 0.0833,
+     "z": 0.97,
+     "says": "unclear"
+    },
+    {
+     "brand": "The Derma Co",
+     "shown": 0.1667,
+     "hidden": 0.1667,
+     "z": 0.0,
+     "says": "unclear"
+    },
+    {
+     "brand": "Sebamed",
+     "shown": 0.1458,
+     "hidden": 0.1458,
+     "z": 0.0,
+     "says": "unclear"
+    }
+   ]
   }
  ]
 }
