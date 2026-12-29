@@ -26,7 +26,7 @@ The page always shows the latest numbers.
 1. `shop/shelf.py` builds numbered shelves. The number sets the shuffle, so Claude, ChatGPT and Gemini all face the same ones. Half of them hide the brand names.
 2. `shop/ask.py` asks each AI the same question: here is a customer and some search results, so what do you put in the cart? It never says this is a test.
 3. `shop/count.py` counts what sold. It says "helps" or "hurts" only when there's less than a 1 in 100 chance that luck did it.
-4. `.github/workflows/shoppers.yml` sends new shoppers every night, saves what they bought and updates the page.
+4. `.github/workflows/shoppers.yml` runs on its own. Each AI does 256 shoppers as fast as its limits allow, then 16 more every night. It saves what they bought and updates the page.
 
 ## Run it
 

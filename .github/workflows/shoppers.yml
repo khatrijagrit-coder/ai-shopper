@@ -3,11 +3,12 @@ name: Shoppers
 on:
   schedule:
     - cron: "37 19 * * *" # 1:07 at night in India
+    - cron: "7 9 * * *" # 2:37 in the afternoon, once Gemini's free requests are back. Only catches up.
   workflow_dispatch:
     inputs:
       groups:
-        description: How many new groups of eight shoppers each AI should send
-        default: "2"
+        description: How many new groups of eight shoppers each AI should send. Leave blank for a normal night.
+        default: ""
   push:
     branches: [main]
 
@@ -40,7 +41,7 @@ jobs:
         if: github.event_name != 'push'
         run: python -m shop run
         env:
-          SHOPPER_GROUPS: ${{ inputs.groups }}
+          SHOPPER_GROUPS: ${{ github.event.schedule == '7 9 * * *' && '0' || inputs.groups }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

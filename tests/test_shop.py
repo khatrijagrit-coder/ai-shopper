@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest import mock
 
 from shop import count
-from shop.__main__ import send
+from shop.__main__ import how_many, send
 from shop.ask import AIS, Busy, Stop, _WebError, ask
 from shop.shelf import CUSTOMERS, PRODUCTS, make_group, question, read_answer
 
@@ -86,6 +86,11 @@ class AskingTheAIs(unittest.TestCase):
 
 
 class ANight(unittest.TestCase):
+    def test_how_many_to_send(self):
+        self.assertEqual(how_many("19", 0), 19)  # a number means that number
+        self.assertEqual([how_many("", done) for done in (0, 11, 31, 32, 90)], [32, 21, 2, 2, 2])  # a normal night
+        self.assertEqual([how_many("0", done) for done in (0, 11, 32, 90)], [32, 21, 0, 0])  # only catching up
+
     def test_carries_on_where_it_left_off(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k"}):
             asked = []
@@ -98,8 +103,8 @@ class ANight(unittest.TestCase):
                 return reply(group, lambda v: 0), "m"
 
             quiet = {"folder": Path(folder), "asker": asker, "sleep": lambda s: None}
-            self.assertIn("16 shoppers, then stopped", send("gemini", 5, **quiet))
-            self.assertIn("16 shoppers", send("gemini", 2, **quiet))
+            self.assertIn("16 shoppers, then stopped", send("gemini", "5", **quiet))
+            self.assertIn("16 shoppers", send("gemini", "2", **quiet))
             groups = [json.loads(line)["group"] for line in (Path(folder) / "gemini.jsonl").read_text().splitlines()]
             self.assertEqual(sorted(set(groups)), [1, 2, 3, 4])
             self.assertEqual(len(groups), 32)
@@ -117,9 +122,9 @@ class ANight(unittest.TestCase):
 
             quiet = {"folder": Path(folder), "asker": asker, "sleep": lambda s: None}
             groups = lambda: {json.loads(line)["group"] for line in (Path(folder) / "gemini.jsonl").read_text().splitlines()}
-            self.assertIn("16 shoppers, then stopped because it was too busy", send("gemini", 9, **quiet))
+            self.assertIn("16 shoppers, then stopped because it was too busy", send("gemini", "9", **quiet))
             self.assertEqual(groups(), {1, 3})
-            send("gemini", 2, **quiet)
+            send("gemini", "2", **quiet)
             self.assertEqual(groups(), {1, 2, 3, 4})
 
 

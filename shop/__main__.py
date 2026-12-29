@@ -15,18 +15,26 @@ from shop.shelf import make_group, question, read_answer
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 INDIA = timezone(timedelta(hours=5, minutes=30))
-A_NIGHT = 2  # groups of eight shoppers per AI
+FIRST = 32  # groups of eight each AI does as soon as it can, which is 256 shoppers
+A_NIGHT = 2  # groups a night after that
 GIVE_UP = 3  # busy answers in a row
 
 
-def send(ai: str, groups: int, folder: Path = DATA, asker=ask, sleep=time.sleep) -> str:
+def how_many(asked: str, done: int) -> int:
+    """A number means exactly that many groups. "0" means only catch up. Blank means a normal night."""
+    if asked and int(asked) > 0:
+        return int(asked)
+    return max(0 if asked else A_NIGHT, FIRST - done)
+
+
+def send(ai: str, asked: str = "", folder: Path = DATA, asker=ask, sleep=time.sleep) -> str:
     """Send this AI to the next groups it hasn't seen. Saves after each one, so nothing is lost if it stops."""
     file = folder / f"{ai}.jsonl"
     lines = file.read_text(encoding="utf-8").splitlines() if file.exists() else []
     seen = {json.loads(line)["group"] for line in lines}
     key, pause = os.environ[AIS[ai][1]].strip(), AIS[ai][2]
     number, sent, unread, busy = 0, 0, 0, 0
-    for turn in range(groups):
+    for turn in range(how_many(asked, len(seen))):
         number = next(n for n in range(number + 1, number + len(seen) + 2) if n not in seen)
         visits = make_group(number)
         if turn:
@@ -68,11 +76,11 @@ def send(ai: str, groups: int, folder: Path = DATA, asker=ask, sleep=time.sleep)
 def main() -> int:
     command = sys.argv[1] if len(sys.argv) > 1 else ""
     if command == "run":
-        groups = int(os.environ.get("SHOPPER_GROUPS") or A_NIGHT)
+        asked = os.environ.get("SHOPPER_GROUPS", "").strip()
         ready = [ai for ai, (_, key, _) in AIS.items() if os.environ.get(key, "").strip()]
         print("Keys found for:", ", ".join(ready) or "nobody yet")
         with ThreadPoolExecutor() as pool:
-            for line in pool.map(lambda ai: send(ai, groups), ready):
+            for line in pool.map(lambda ai: send(ai, asked), ready):
                 print(line)
     elif command != "count":
         print(__doc__)
