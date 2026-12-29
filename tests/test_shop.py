@@ -8,7 +8,7 @@ from unittest import mock
 
 from shop import count
 from shop.__main__ import send
-from shop.ask import AIS, Stop, _WebError, ask
+from shop.ask import AIS, Busy, Stop, _WebError, ask
 from shop.shelf import CUSTOMERS, PRODUCTS, make_group, question, read_answer
 
 
@@ -69,9 +69,9 @@ class AskingTheAIs(unittest.TestCase):
             self.assertNotIn("SECRET", str(caught.exception))
 
     def test_waits_for_a_busy_service_but_not_for_a_hopeless_one(self):
-        for status, body, tries in ((529, "overloaded", 3), (429, "slow down", 3), (429, "insufficient_quota", 1), (429, "RequestsPerDay", 1), (400, "credit balance is too low", 1)):
+        for status, body, tries in ((529, "overloaded", 4), (429, "slow down", 4), (429, "insufficient_quota", 1), (429, "RequestsPerDay", 1), (400, "credit balance is too low", 1)):
             post = mock.Mock(side_effect=_WebError(status, body))
-            with self.assertRaises(Stop):
+            with self.assertRaises(Busy if tries > 1 else Stop):
                 ask("claude", "k", "hi", post=post, sleep=lambda s: None)
             self.assertEqual(post.call_count, tries, body)
 
@@ -103,6 +103,24 @@ class ANight(unittest.TestCase):
             groups = [json.loads(line)["group"] for line in (Path(folder) / "gemini.jsonl").read_text().splitlines()]
             self.assertEqual(sorted(set(groups)), [1, 2, 3, 4])
             self.assertEqual(len(groups), 32)
+
+
+    def test_a_busy_moment_is_skipped_and_picked_up_later(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k"}):
+            answers = iter(["ok", "busy", "ok", "busy", "busy", "busy"])
+
+            def asker(ai, key, text):
+                if next(answers, "ok") == "busy":
+                    raise Busy("error 503")
+                group = next(g for g in map(make_group, range(1, 9)) if question(g) == text)
+                return reply(group, lambda v: 0), "m"
+
+            quiet = {"folder": Path(folder), "asker": asker, "sleep": lambda s: None}
+            groups = lambda: {json.loads(line)["group"] for line in (Path(folder) / "gemini.jsonl").read_text().splitlines()}
+            self.assertIn("16 shoppers, then stopped because it was too busy", send("gemini", 9, **quiet))
+            self.assertEqual(groups(), {1, 3})
+            send("gemini", 2, **quiet)
+            self.assertEqual(groups(), {1, 2, 3, 4})
 
 
 def shoppers(rng, total, taste):

@@ -10,12 +10,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from shop import count
-from shop.ask import AIS, Stop, ask
+from shop.ask import AIS, Busy, Stop, ask
 from shop.shelf import make_group, question, read_answer
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 INDIA = timezone(timedelta(hours=5, minutes=30))
 A_NIGHT = 2  # groups of eight shoppers per AI
+GIVE_UP = 3  # busy answers in a row
 
 
 def send(ai: str, groups: int, folder: Path = DATA, asker=ask, sleep=time.sleep) -> str:
@@ -24,7 +25,7 @@ def send(ai: str, groups: int, folder: Path = DATA, asker=ask, sleep=time.sleep)
     lines = file.read_text(encoding="utf-8").splitlines() if file.exists() else []
     seen = {json.loads(line)["group"] for line in lines}
     key, pause = os.environ[AIS[ai][1]].strip(), AIS[ai][2]
-    number, sent, unread = 0, 0, 0
+    number, sent, unread, busy = 0, 0, 0, 0
     for turn in range(groups):
         number = next(n for n in range(number + 1, number + len(seen) + 2) if n not in seen)
         visits = make_group(number)
@@ -34,6 +35,12 @@ def send(ai: str, groups: int, folder: Path = DATA, asker=ask, sleep=time.sleep)
             text, model = asker(ai, key, question(visits))
         except Stop as reason:
             return f"{ai}: {sent} shoppers, then stopped because {reason}"
+        except Busy as reason:  # skip this group for now. It's picked up again on a later run.
+            busy += 1
+            if busy == GIVE_UP:
+                return f"{ai}: {sent} shoppers, then stopped because it was too busy ({reason})"
+            continue
+        busy = 0
         rows = []
         for visit, bought in zip(visits, read_answer(text, visits)):
             if bought is None:

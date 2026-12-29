@@ -5,11 +5,15 @@ import time
 import urllib.error
 import urllib.request
 
-WAITS = (20, 60)  # seconds before trying a busy service again
+WAITS = (15, 45, 90)  # seconds before trying a busy service again
 
 
 class Stop(Exception):
     """This AI can't go on tonight: a bad key, no credit, or the day's free requests are used up."""
+
+
+class Busy(Exception):
+    """No usable answer this time. The next question may still go through."""
 
 
 class _WebError(Exception):
@@ -80,7 +84,7 @@ def ask(ai: str, key: str, question: str, post=_post, sleep=time.sleep) -> tuple
         except (urllib.error.URLError, TimeoutError, ConnectionError, KeyError, IndexError, TypeError) as error:
             problem = type(error).__name__
         if wait is None:
-            raise Stop(f"no usable answer after three tries ({problem})")
+            raise Busy(problem)
         sleep(wait)
 
 
