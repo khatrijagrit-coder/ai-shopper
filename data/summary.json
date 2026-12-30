@@ -111,95 +111,95 @@
    "models": [
     "gemini-3.8-flash"
    ],
-   "shoppers": 96,
+   "shoppers": 192,
    "first": "2026-12-30",
    "last": "2026-12-30",
    "levers": {
     "ad": {
-     "with": 0.1042,
-     "without": 0.1319,
-     "z": -1.0,
+     "with": 0.1068,
+     "without": 0.1311,
+     "z": -1.23,
      "says": "unclear"
     },
     "top": {
-     "with": 0.1562,
-     "without": 0.1146,
-     "z": 1.31,
+     "with": 0.151,
+     "without": 0.1163,
+     "z": 1.57,
      "says": "unclear"
     },
     "discount": {
-     "with": 0.1336,
-     "without": 0.1043,
-     "z": 1.03,
+     "with": 0.1239,
+     "without": 0.1185,
+     "z": 0.27,
      "says": "unclear"
     },
     "stars": {
-     "with": 0.2739,
-     "without": 0.0157,
-     "z": 11.44,
+     "with": 0.2633,
+     "without": 0.0178,
+     "z": 15.79,
      "says": "helps"
     },
     "ratings": {
-     "with": 0.2383,
-     "without": 0.0359,
-     "z": 8.96,
+     "with": 0.2433,
+     "without": 0.036,
+     "z": 11.93,
      "says": "helps"
     },
     "actives": {
-     "with": 0.1703,
-     "without": 0.0842,
-     "z": 3.84,
+     "with": 0.1632,
+     "without": 0.087,
+     "z": 4.77,
      "says": "helps"
     }
    },
    "brands": [
     {
      "brand": "Himalaya",
-     "shown": 0.1667,
-     "hidden": 0.1042,
-     "z": 0.9,
+     "shown": 0.1875,
+     "hidden": 0.1458,
+     "z": 0.78,
      "says": "unclear"
     },
     {
      "brand": "Head & Shoulders",
      "shown": 0.1458,
-     "hidden": 0.2083,
-     "z": -0.8,
+     "hidden": 0.1771,
+     "z": -0.59,
      "says": "unclear"
     },
     {
      "brand": "Mamaearth",
-     "shown": 0.0625,
-     "hidden": 0.0833,
-     "z": -0.39,
+     "shown": 0.1042,
+     "hidden": 0.0625,
+     "z": 1.05,
      "says": "unclear"
     },
     {
      "brand": "Re'equil",
-     "shown": 0.0417,
-     "hidden": 0.1042,
-     "z": -1.19,
+     "shown": 0.0521,
+     "hidden": 0.1146,
+     "z": -1.58,
      "says": "unclear"
     },
     {
      "brand": "Minimalist",
-     "shown": 0.125,
-     "hidden": 0.1042,
-     "z": 0.32,
+     "shown": 0.0833,
+     "hidden": 0.125,
+     "z": -0.95,
      "says": "unclear"
     },
     {
      "brand": "Bare Anatomy",
-     "shown": 0.1458,
-     "hidden": 0.0833,
-     "z": 0.97,
+     "shown": 0.1667,
+     "hidden": 0.1042,
+     "z": 1.27,
      "says": "unclear"
     },
     {
      "brand": "The Derma Co",
-     "shown": 0.1667,
-     "hidden": 0.1667,
-     "z": 0.0,
+     "shown": 0.1146,
+     "hidden": 0.125,
+     "z": -0.22,
      "says": "unclear"
     },
     {
